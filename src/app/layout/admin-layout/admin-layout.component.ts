@@ -18,6 +18,7 @@ export class AdminLayoutComponent {
   readonly navItems: NavItem[] = [
     { path: '/dashboard', label: 'Dashboard', icon: '📊' },
     { path: '/products', label: 'Products', icon: '📦' },
+    { path: '/cars', label: 'Cars', icon: '🚗' },
     { path: '/posts', label: 'Posts', icon: '📝' },
     { path: '/tags', label: 'Tags', icon: '🏷️' },
     { path: '/media', label: 'Media Library', icon: '🖼️' },

@@ -7,6 +7,7 @@ import { TagsComponent } from './features/tags/tags.component';
 import { MediaComponent } from './features/media/media.component';
 import { UsersComponent } from './features/users/users.component';
 import { SettingsComponent } from './features/settings/settings.component';
+import { CarsPageComponent } from './features/cars/pages/cars-page/cars-page.component';
 
 export const routes: Routes = [
   {
@@ -16,6 +17,7 @@ export const routes: Routes = [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DashboardComponent },
       { path: 'products', component: ProductsComponent },
+      { path: 'cars', component: CarsPageComponent },
       { path: 'posts', component: PostsComponent },
       { path: 'tags', component: TagsComponent },
       { path: 'media', component: MediaComponent },

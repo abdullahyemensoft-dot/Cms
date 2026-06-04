@@ -1,0 +1,89 @@
+<div class="page-toolbar">
+  <div class="toolbar-left">
+    <h1 class="page-title">Car Management</h1>
+    <input
+      type="search"
+      class="search-input"
+      placeholder="Search VIN, make, model, color..."
+      [ngModel]="searchTerm()"
+      (ngModelChange)="onSearch($event)"
+      aria-label="Search cars"
+    />
+    <button type="button" class="btn btn-outline" (click)="resetSearch()">Reset</button>
+  </div>
+  <div class="toolbar-right">
+    <span class="badge">{{ filtered().length }} cars</span>
+    <button type="button" class="btn btn-primary" (click)="openCreate()">+ Add Car</button>
+    <button type="button" class="btn btn-outline" (click)="exportJson()">Export JSON</button>
+    <label class="btn btn-outline import-btn">
+      Import JSON
+      <input type="file" accept="application/json,.json" hidden (change)="onImportFile($event)" />
+    </label>
+  </div>
+</div>
+
+@if (importError(); as err) {
+  <p class="import-error" role="alert">{{ err }}</p>
+}
+
+<app-data-table
+  [rows]="paginated()"
+  [columns]="columns"
+  [actions]="rowActions"
+  emptyMessage="No cars match your search."
+/>
+
+<app-pagination
+  [currentPage]="currentPage()"
+  [totalPages]="totalPages()"
+  (pageChange)="onPageChange($event)"
+/>
+
+<app-modal [open]="modalMode() === 'view'" (closed)="closeModal()">
+  @if (selected(); as car) {
+    <h2>Car Details</h2>
+    @if (car.imageUrl) {
+      <img class="detail-img" [src]="car.imageUrl" [alt]="displayName(car)" />
+    }
+    <dl class="detail-grid">
+      <dt>VIN</dt><dd>{{ car.vin }}</dd>
+      <dt>Vehicle</dt><dd>{{ displayName(car) }}</dd>
+      <dt>Color</dt><dd>{{ car.color }}</dd>
+      <dt>Mileage</dt><dd>{{ car.mileage | number }} mi</dd>
+      <dt>Price</dt><dd>${{ car.price | number:'1.2-2' }}</dd>
+      <dt>Fuel</dt><dd>{{ car.fuelType }}</dd>
+      <dt>Status</dt>
+      <dd><span [class]="statusClass(car.status)">{{ car.status }}</span></dd>
+      @if (car.description) {
+        <dt>Notes</dt><dd>{{ car.description }}</dd>
+      }
+    </dl>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" (click)="closeModal()">Close</button>
+      <button type="button" class="btn btn-primary" (click)="openEdit(car.id)">Edit</button>
+    </div>
+  }
+</app-modal>
+
+<app-modal [open]="modalMode() === 'delete'" (closed)="closeModal()">
+  @if (selected(); as car) {
+    <h2>Delete car?</h2>
+    <p>
+      Remove <strong>{{ displayName(car) }}</strong> ({{ car.vin }})? This cannot be undone.
+    </p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" (click)="closeModal()">Cancel</button>
+      <button type="button" class="btn btn-danger" (click)="confirmDelete()">Delete</button>
+    </div>
+  }
+</app-modal>
+
+<app-modal [open]="modalMode() === 'create' || modalMode() === 'edit'" (closed)="closeModal()">
+  <h2>{{ modalMode() === 'create' ? 'Add New Car' : 'Edit Car' }}</h2>
+  <app-car-form
+    [value]="formValue()"
+    [submitLabel]="modalMode() === 'create' ? 'Create' : 'Update'"
+    (saved)="onFormSaved($event)"
+    (cancelled)="closeModal()"
+  />
+</app-modal>

@@ -1,0 +1,47 @@
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        @for (col of columns(); track col.key) {
+          <th [class.hide-mobile]="col.hideOnMobile">{{ col.label }}</th>
+        }
+        @if (actions().length) {
+          <th class="actions-col">Actions</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @if (rows().length === 0) {
+        <tr>
+          <td [attr.colspan]="columns().length + (actions().length ? 1 : 0)" class="empty">
+            {{ emptyMessage() }}
+          </td>
+        </tr>
+      }
+      @for (row of rows(); track row[trackBy()]) {
+        <tr>
+          @for (col of columns(); track col.key) {
+            <td [class.hide-mobile]="col.hideOnMobile">{{ cellValue(row, col) }}</td>
+          }
+          @if (actions().length) {
+            <td class="actions-col">
+              <div class="action-group">
+                @for (action of actions(); track action.id) {
+                  <button
+                    type="button"
+                    class="btn btn-sm"
+                    [class.btn-danger]="action.variant === 'danger'"
+                    [class.btn-outline]="action.variant !== 'danger'"
+                    (click)="onAction(action, row)"
+                  >
+                    {{ action.label }}
+                  </button>
+                }
+              </div>
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
