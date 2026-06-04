@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Newangular
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.26.
@@ -57,3 +58,6 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+=======
+# Cms
+>>>>>>> 4c841c3c188fbf172a0e10e1ef1f9c7f0551c329
