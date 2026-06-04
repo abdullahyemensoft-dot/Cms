@@ -1,0 +1,135 @@
+<div class="page-toolbar">
+  <h1 class="page-title">Settings</h1>
+  @if (saved()) {
+    <span class="badge badge-success">Saved!</span>
+  }
+</div>
+
+<form (ngSubmit)="save()" class="settings-form">
+  <section class="settings-section data-card">
+    <h2>General</h2>
+    <div class="form-group">
+      <label>Site name</label>
+      <input
+        [ngModel]="form().siteName"
+        (ngModelChange)="updateField('siteName', $event)"
+        name="siteName"
+      />
+    </div>
+    <div class="form-group">
+      <label>Tagline</label>
+      <input
+        [ngModel]="form().siteTagline"
+        (ngModelChange)="updateField('siteTagline', $event)"
+        name="siteTagline"
+      />
+    </div>
+    <div class="form-group">
+      <label>Site URL</label>
+      <input
+        [ngModel]="form().siteUrl"
+        (ngModelChange)="updateField('siteUrl', $event)"
+        name="siteUrl"
+      />
+    </div>
+    <div class="form-group">
+      <label>Admin email</label>
+      <input
+        type="email"
+        [ngModel]="form().adminEmail"
+        (ngModelChange)="updateField('adminEmail', $event)"
+        name="adminEmail"
+      />
+    </div>
+  </section>
+
+  <section class="settings-section data-card">
+    <h2>Content</h2>
+    <div class="form-group">
+      <label>Posts per page</label>
+      <input
+        type="number"
+        [ngModel]="form().postsPerPage"
+        (ngModelChange)="updateField('postsPerPage', +$event)"
+        name="postsPerPage"
+        min="1"
+        max="50"
+      />
+    </div>
+    <div class="form-group checkbox-row">
+      <label>
+        <input
+          type="checkbox"
+          [ngModel]="form().allowComments"
+          (ngModelChange)="updateField('allowComments', $event)"
+          name="allowComments"
+        />
+        Allow comments on posts
+      </label>
+    </div>
+    <div class="form-group checkbox-row">
+      <label>
+        <input
+          type="checkbox"
+          [ngModel]="form().maintenanceMode"
+          (ngModelChange)="updateField('maintenanceMode', $event)"
+          name="maintenanceMode"
+        />
+        Maintenance mode
+      </label>
+    </div>
+  </section>
+
+  <section class="settings-section data-card">
+    <h2>SEO &amp; Locale</h2>
+    <div class="form-group">
+      <label>Default meta title</label>
+      <input
+        [ngModel]="form().defaultMetaTitle"
+        (ngModelChange)="updateField('defaultMetaTitle', $event)"
+        name="defaultMetaTitle"
+      />
+    </div>
+    <div class="form-group">
+      <label>Default meta description</label>
+      <textarea
+        rows="3"
+        [ngModel]="form().defaultMetaDescription"
+        (ngModelChange)="updateField('defaultMetaDescription', $event)"
+        name="defaultMetaDescription"
+      ></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Timezone</label>
+        <select
+          [ngModel]="form().timezone"
+          (ngModelChange)="updateField('timezone', $event)"
+          name="timezone"
+        >
+          <option value="UTC">UTC</option>
+          <option value="America/New_York">America/New_York</option>
+          <option value="Europe/London">Europe/London</option>
+          <option value="Asia/Riyadh">Asia/Riyadh</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Date format</label>
+        <select
+          [ngModel]="form().dateFormat"
+          (ngModelChange)="updateField('dateFormat', $event)"
+          name="dateFormat"
+        >
+          <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+          <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+          <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <div class="form-actions">
+    <button type="button" class="btn btn-outline" (click)="reset()">Reset to defaults</button>
+    <button type="submit" class="btn btn-primary">Save settings</button>
+  </div>
+</form>

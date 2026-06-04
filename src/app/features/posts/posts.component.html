@@ -1,0 +1,143 @@
+<div class="page-toolbar">
+  <div class="toolbar-left">
+    <h1 class="page-title">Posts</h1>
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search title, slug, author..."
+      [ngModel]="searchTerm()"
+      (ngModelChange)="onSearch($event)"
+    />
+    <select [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event)">
+      <option value="all">All statuses</option>
+      <option value="draft">Draft</option>
+      <option value="published">Published</option>
+      <option value="archived">Archived</option>
+    </select>
+  </div>
+  <div class="toolbar-right">
+    <span class="badge">{{ filtered().length }} posts</span>
+    <button type="button" class="btn btn-primary" (click)="openCreate()">+ New Post</button>
+  </div>
+</div>
+
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Tags</th>
+        <th>Status</th>
+        <th>Updated</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (filtered().length === 0) {
+        <tr>
+          <td colspan="6" class="empty-state">No posts found.</td>
+        </tr>
+      }
+      @for (post of filtered(); track post.id) {
+        <tr>
+          <td>
+            <strong>{{ post.title }}</strong>
+            <small class="slug">/{{ post.slug }}</small>
+          </td>
+          <td>{{ post.author }}</td>
+          <td>
+            @for (tagId of post.tagIds; track tagId) {
+              <span class="tag-chip">{{ tagName(tagId) }}</span>
+            }
+          </td>
+          <td>
+            <span
+              class="badge"
+              [class.badge-success]="post.status === 'published'"
+              [class.badge-warning]="post.status === 'draft'"
+              [class.badge-muted]="post.status === 'archived'"
+            >
+              {{ post.status }}
+            </span>
+          </td>
+          <td>{{ post.updated }}</td>
+          <td class="actions-cell">
+            <button type="button" class="btn btn-outline btn-sm" (click)="openEdit(post.id)">Edit</button>
+            <button type="button" class="btn btn-danger btn-sm" (click)="openDelete(post.id)">Delete</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<app-modal [open]="modalMode() === 'delete'" (closed)="closeModal()">
+  @if (selected(); as p) {
+    <h2>Delete Post?</h2>
+    <p>Remove <strong>{{ p.title }}</strong>?</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" (click)="closeModal()">Cancel</button>
+      <button type="button" class="btn btn-danger" (click)="confirmDelete()">Delete</button>
+    </div>
+  }
+</app-modal>
+
+<app-modal [open]="modalMode() === 'create' || modalMode() === 'edit'" (closed)="closeModal()">
+  <h2>{{ modalMode() === 'create' ? 'New Post' : 'Edit Post' }}</h2>
+  <form (ngSubmit)="save()" class="form-stack">
+    <div class="form-group">
+      <label>Title</label>
+      <input [(ngModel)]="form.title" name="title" required />
+    </div>
+    <div class="form-group">
+      <label>Slug</label>
+      <input [(ngModel)]="form.slug" name="slug" placeholder="auto-from-title" />
+    </div>
+    <div class="form-group">
+      <label>Excerpt</label>
+      <textarea [(ngModel)]="form.excerpt" name="excerpt" rows="2"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Content</label>
+      <textarea [(ngModel)]="form.content" name="content" rows="4"></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Author</label>
+        <input [(ngModel)]="form.author" name="author" />
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select [(ngModel)]="form.status" name="status">
+          <option value="draft">Draft</option>
+          <option value="published">Published</option>
+          <option value="archived">Archived</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Featured image URL</label>
+      <input [(ngModel)]="form.featuredImage" name="featuredImage" />
+    </div>
+    <div class="form-group">
+      <label>Tags</label>
+      <div class="tag-picker">
+        @for (tag of tags(); track tag.id) {
+          <button
+            type="button"
+            class="tag-chip pickable"
+            [class.selected]="hasTag(tag.id)"
+            (click)="toggleTag(tag.id)"
+          >
+            {{ tag.name }}
+          </button>
+        }
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" (click)="closeModal()">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save</button>
+    </div>
+  </form>
+</app-modal>

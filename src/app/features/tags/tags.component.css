@@ -1,0 +1,57 @@
+.toolbar-left,
+.toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tags-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.tag-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.tag-color {
+  height: 6px;
+}
+
+.tag-body {
+  padding: 1rem;
+  flex: 1;
+}
+
+.tag-body h3 {
+  font-size: 1.1rem;
+}
+
+.tag-body .slug {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.tag-body .desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0.5rem 0;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}

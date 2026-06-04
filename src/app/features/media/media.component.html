@@ -1,0 +1,118 @@
+<div class="page-toolbar">
+  <div class="toolbar-left">
+    <h1 class="page-title">Media Library</h1>
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search files..."
+      [ngModel]="searchTerm()"
+      (ngModelChange)="onSearch($event)"
+    />
+    <select [ngModel]="typeFilter()" (ngModelChange)="typeFilter.set($event)">
+      <option value="all">All types</option>
+      <option value="image">Images</option>
+      <option value="video">Videos</option>
+      <option value="document">Documents</option>
+    </select>
+  </div>
+  <div class="toolbar-right">
+    <span class="badge">{{ filtered().length }} files</span>
+    <button type="button" class="btn btn-primary" (click)="openCreate()">+ Upload</button>
+  </div>
+</div>
+
+<div class="media-grid">
+  @if (filtered().length === 0) {
+    <p class="empty-state">No media found.</p>
+  }
+  @for (item of filtered(); track item.id) {
+    <article class="media-card data-card">
+      <div class="media-preview">
+        @if (item.type === 'image') {
+          <img [src]="item.url" [alt]="item.alt" />
+        } @else {
+          <span class="file-icon">{{ item.type === 'video' ? '🎬' : '📄' }}</span>
+        }
+      </div>
+      <div class="media-info">
+        <strong>{{ item.name }}</strong>
+        <span>{{ formatSize(item.sizeKb) }} · {{ item.type }}</span>
+        <span class="uploader">by {{ item.uploadedBy }}</span>
+      </div>
+      <div class="card-actions">
+        <button type="button" class="btn btn-outline btn-sm" (click)="openView(item.id)">View</button>
+        <button type="button" class="btn btn-outline btn-sm" (click)="openEdit(item.id)">Edit</button>
+        <button type="button" class="btn btn-danger btn-sm" (click)="openDelete(item.id)">Delete</button>
+      </div>
+    </article>
+  }
+</div>
+
+<app-modal [open]="modalMode() === 'view'" (closed)="closeModal()">
+  @if (selected(); as m) {
+    <h2>{{ m.name }}</h2>
+    @if (m.type === 'image') {
+      <img [src]="m.url" [alt]="m.alt" class="preview-large" />
+    }
+    <dl class="detail-grid">
+      <dt>Type</dt><dd>{{ m.type }}</dd>
+      <dt>Size</dt><dd>{{ formatSize(m.sizeKb) }}</dd>
+      <dt>Alt</dt><dd>{{ m.alt }}</dd>
+      <dt>URL</dt><dd class="url-break">{{ m.url }}</dd>
+    </dl>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" (click)="closeModal()">Close</button>
+    </div>
+  }
+</app-modal>
+
+<app-modal [open]="modalMode() === 'delete'" (closed)="closeModal()">
+  @if (selected(); as m) {
+    <h2>Delete File?</h2>
+    <p>Remove <strong>{{ m.name }}</strong>?</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" (click)="closeModal()">Cancel</button>
+      <button type="button" class="btn btn-danger" (click)="confirmDelete()">Delete</button>
+    </div>
+  }
+</app-modal>
+
+<app-modal [open]="modalMode() === 'create' || modalMode() === 'edit'" (closed)="closeModal()">
+  <h2>{{ modalMode() === 'create' ? 'Add Media' : 'Edit Media' }}</h2>
+  <form (ngSubmit)="save()" class="form-stack">
+    <div class="form-group">
+      <label>File name</label>
+      <input [(ngModel)]="form.name" name="name" required />
+    </div>
+    <div class="form-group">
+      <label>URL</label>
+      <input [(ngModel)]="form.url" name="url" />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Type</label>
+        <select [(ngModel)]="form.type" name="type">
+          <option value="image">Image</option>
+          <option value="video">Video</option>
+          <option value="document">Document</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Size (KB)</label>
+        <input type="number" [(ngModel)]="form.sizeKb" name="sizeKb" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Alt text</label>
+      <input [(ngModel)]="form.alt" name="alt" />
+    </div>
+    <div class="form-group">
+      <label>Uploaded by</label>
+      <input [(ngModel)]="form.uploadedBy" name="uploadedBy" />
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" (click)="closeModal()">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save</button>
+    </div>
+  </form>
+</app-modal>

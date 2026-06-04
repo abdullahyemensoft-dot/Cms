@@ -1,0 +1,36 @@
+<div class="admin-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">◆</span>
+      <div>
+        <strong>NewAngular CMS</strong>
+        <small>Content Dashboard</small>
+      </div>
+    </div>
+    <nav class="nav">
+      @for (item of navItems; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          class="nav-link"
+        >
+          <span class="nav-icon">{{ item.icon }}</span>
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <span class="topbar-title">Admin Panel</span>
+      <div class="topbar-user">
+        <span class="avatar">A</span>
+        <span>Abdullah Esmail</span>
+      </div>
+    </header>
+    <main class="page-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

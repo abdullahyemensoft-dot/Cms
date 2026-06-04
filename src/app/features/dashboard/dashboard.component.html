@@ -1,0 +1,57 @@
+<div class="page-toolbar">
+  <h1 class="page-title">Dashboard</h1>
+  <span class="badge">Overview</span>
+</div>
+
+<div class="stats-grid">
+  <a routerLink="/products" class="stat-card">
+    <span class="stat-label">Products</span>
+    <span class="stat-value">{{ stats().products }}</span>
+    <span class="stat-sub">{{ stats().activeProducts }} active</span>
+  </a>
+  <a routerLink="/posts" class="stat-card">
+    <span class="stat-label">Posts</span>
+    <span class="stat-value">{{ stats().posts }}</span>
+    <span class="stat-sub">{{ stats().publishedPosts }} published</span>
+  </a>
+  <a routerLink="/tags" class="stat-card">
+    <span class="stat-label">Tags</span>
+    <span class="stat-value">{{ stats().tags }}</span>
+  </a>
+  <a routerLink="/media" class="stat-card">
+    <span class="stat-label">Media</span>
+    <span class="stat-value">{{ stats().media }}</span>
+  </a>
+  <a routerLink="/users" class="stat-card">
+    <span class="stat-label">Users</span>
+    <span class="stat-value">{{ stats().users }}</span>
+    <span class="stat-sub">{{ stats().activeUsers }} active</span>
+  </a>
+</div>
+
+<div class="panels">
+  <section class="panel">
+    <h2>Recent Posts</h2>
+    <ul class="list">
+      @for (post of recentPosts(); track post.id) {
+        <li>
+          <strong>{{ post.title }}</strong>
+          <span class="badge badge-muted">{{ post.status }}</span>
+        </li>
+      }
+    </ul>
+    <a routerLink="/posts" class="panel-link">View all posts →</a>
+  </section>
+  <section class="panel">
+    <h2>Recent Products</h2>
+    <ul class="list">
+      @for (product of recentProducts(); track product.id) {
+        <li>
+          <strong>{{ product.name }}</strong>
+          <span>${{ product.price.toFixed(2) }}</span>
+        </li>
+      }
+    </ul>
+    <a routerLink="/products" class="panel-link">View all products →</a>
+  </section>
+</div>

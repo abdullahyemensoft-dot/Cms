@@ -1,0 +1,62 @@
+.toolbar-left,
+.toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.slug {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.tag-chip {
+  display: inline-block;
+  background: #eef2ff;
+  color: #3730a3;
+  padding: 0.15rem 0.5rem;
+  border-radius: 1rem;
+  font-size: 0.7rem;
+  margin-right: 0.25rem;
+}
+
+.tag-chip.pickable {
+  border: 1px solid #c7d2fe;
+  cursor: pointer;
+  margin: 0.2rem;
+}
+
+.tag-chip.pickable.selected {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.tag-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.actions-cell {
+  white-space: nowrap;
+}
+
+.actions-cell .btn {
+  margin-right: 0.35rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}

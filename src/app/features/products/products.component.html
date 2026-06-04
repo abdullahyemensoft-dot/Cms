@@ -1,0 +1,151 @@
+<div class="page-toolbar">
+  <div class="toolbar-left">
+    <h1 class="page-title">Products</h1>
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search SKU, name, brand..."
+      [ngModel]="searchTerm()"
+      (ngModelChange)="onSearch($event)"
+    />
+    <button type="button" class="btn btn-outline" (click)="resetSearch()">Reset</button>
+  </div>
+  <div class="toolbar-right">
+    <span class="badge">{{ filtered().length }} products</span>
+    <button type="button" class="btn btn-primary" (click)="openCreate()">+ New Product</button>
+    <button type="button" class="btn btn-outline" (click)="exportCsv()">Export CSV</button>
+  </div>
+</div>
+
+<div class="card-grid">
+  @if (paginated().length === 0) {
+    <p class="empty-state">No products found.</p>
+  }
+  @for (product of paginated(); track product.id) {
+    <article class="product-card data-card">
+      <div class="card-img">
+        <img [src]="product.mainimage" [alt]="product.name" />
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <h3>{{ product.name }}</h3>
+          <span class="badge badge-muted">{{ product.sku }}</span>
+        </div>
+        <p class="desc">{{ product.description }}</p>
+        <div class="meta">
+          <span class="price">${{ product.price.toFixed(2) }}</span>
+          <span>Qty {{ product.qty }}</span>
+        </div>
+        <div class="tags-row">
+          <span>{{ product.category }}</span>
+          <span>{{ product.brand }}</span>
+          <span [class]="product.status === 'active' ? 'badge badge-success' : 'badge badge-warning'">
+            {{ product.status }}
+          </span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button type="button" class="btn btn-outline btn-sm" (click)="openView(product.id)">View</button>
+        <button type="button" class="btn btn-outline btn-sm" (click)="openEdit(product.id)">Edit</button>
+        <button type="button" class="btn btn-danger btn-sm" (click)="openDelete(product.id)">Delete</button>
+      </div>
+    </article>
+  }
+</div>
+
+@if (totalPages() > 1) {
+  <div class="pagination">
+    @for (page of pages(); track page) {
+      <button
+        type="button"
+        class="page-btn"
+        [class.active]="currentPage() === page"
+        (click)="setPage(page)"
+      >
+        {{ page }}
+      </button>
+    }
+  </div>
+}
+
+<app-modal [open]="modalMode() === 'view'" (closed)="closeModal()">
+  @if (selected(); as p) {
+    <h2>Product Details</h2>
+    <dl class="detail-grid">
+      <dt>SKU</dt><dd>{{ p.sku }}</dd>
+      <dt>Name</dt><dd>{{ p.name }}</dd>
+      <dt>Price</dt><dd>${{ p.price.toFixed(2) }}</dd>
+      <dt>Qty</dt><dd>{{ p.qty }}</dd>
+      <dt>Category</dt><dd>{{ p.category }}</dd>
+      <dt>Brand</dt><dd>{{ p.brand }}</dd>
+      <dt>Status</dt><dd>{{ p.status }}</dd>
+    </dl>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" (click)="closeModal()">Close</button>
+    </div>
+  }
+</app-modal>
+
+<app-modal [open]="modalMode() === 'delete'" (closed)="closeModal()">
+  @if (selected(); as p) {
+    <h2>Delete Product?</h2>
+    <p>Remove <strong>{{ p.name }}</strong> ({{ p.sku }})?</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" (click)="closeModal()">Cancel</button>
+      <button type="button" class="btn btn-danger" (click)="confirmDelete()">Delete</button>
+    </div>
+  }
+</app-modal>
+
+<app-modal [open]="modalMode() === 'create' || modalMode() === 'edit'" (closed)="closeModal()">
+  <h2>{{ modalMode() === 'create' ? 'New Product' : 'Edit Product' }}</h2>
+  <form (ngSubmit)="save()" class="form-stack">
+    <div class="form-group">
+      <label>SKU</label>
+      <input [(ngModel)]="form.sku" name="sku" required />
+    </div>
+    <div class="form-group">
+      <label>Name</label>
+      <input [(ngModel)]="form.name" name="name" required />
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea [(ngModel)]="form.description" name="description" rows="2"></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Price</label>
+        <input type="number" step="0.01" [(ngModel)]="form.price" name="price" />
+      </div>
+      <div class="form-group">
+        <label>Qty</label>
+        <input type="number" [(ngModel)]="form.qty" name="qty" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Category</label>
+        <input [(ngModel)]="form.category" name="category" />
+      </div>
+      <div class="form-group">
+        <label>Brand</label>
+        <input [(ngModel)]="form.brand" name="brand" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Image URL</label>
+      <input [(ngModel)]="form.mainimage" name="mainimage" />
+    </div>
+    <div class="form-group">
+      <label>Status</label>
+      <select [(ngModel)]="form.status" name="status">
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" (click)="closeModal()">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save</button>
+    </div>
+  </form>
+</app-modal>
